@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Profile - MySocial</title>
+    <link rel="stylesheet" href="../style/edit_profile.css" />
+  </head>
+  <body>
+    <!-- Animated Background Circles -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <h1 class="logo">MySocial</h1>
+      <div class="nav-buttons">
+        <button onclick="window.location.href='home.html'">🏠 Home</button>
+        <button id="backToProfile">👤 Back to Profile</button>
+      </div>
+    </nav>
+
+    <!-- Container -->
+    <div class="container">
+      <div class="edit-card">
+        <div class="edit-header">
+          <div class="profile-avatar-edit" id="avatarEdit">U</div>
+          <h2>✏️ Edit Profile</h2>
+          <p>Update your profile information</p>
+        </div>
+
+        <form id="editProfileForm">
+          <div class="form-group">
+            <label for="nameInput">Username</label>
+            <input
+              type="text"
+              id="nameInput"
+              placeholder="Enter your username"
+              required
+            />
+            <div class="info-text">This is your display name on MySocial</div>
+          </div>
+
+          <div class="button-group">
+            <button type="submit" class="btn-save" id="saveBtn">
+              <span class="btn-text">💾 Save Changes</span>
+              <div class="spinner"></div>
+            </button>
+            <button type="button" class="btn-cancel" id="cancelBtn">
+              ❌ Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="../script/edit_profile.js"></script>
+  </body>
+</html>

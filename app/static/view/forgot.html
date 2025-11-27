@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
+    <link rel="stylesheet" href="../style/forgot.css">
+</head>
+<body>
+    <!-- Animated Background Circles -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <div class="container">
+        <div class="form-box">
+            <form id="forgotForm" class="form active">
+                <h2>🔐 Recover Password</h2>
+                <p class="subtitle">Enter your email address and we'll send you a link to reset your password.</p>
+                
+                <div class="input-group">
+                    <input type="email" id="forgotEmail" placeholder="Enter your email" required>
+                </div>
+
+                <button id="forgotBtn" type="submit">
+                    <span class="btn-text">Send Reset Link</span>
+                    <div class="spinner"></div>
+                </button>
+
+                <p class="link">
+                    <a href="index.html">Back to Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    <script src="../script/forgot.js"></script>
+</body>
+</html>

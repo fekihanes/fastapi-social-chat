@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Chat - MySocial</title>
+    <link rel="stylesheet" href="../style/global_chat.css" />
+  </head>
+  <body>
+        <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    
+    <!-- Navbar -->
+    <nav class="navbar">
+      <h1 class="logo">MySocial</h1>
+      <div class="nav-buttons">
+        <button onclick="window.location.href='home.html'">🏠 Home</button>
+        <button id="privateChatBtn">💬 Private Chat</button>
+        <button id="userDetailsBtn">👤 Profile</button>
+        <button id="logoutBtn">🚪 Logout</button>
+      </div>
+    </nav>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+      <div class="chat-header">
+        <h2>🌍 Global Chat</h2>
+        <div class="chat-status">
+          <span class="online-indicator"></span>
+          <span id="statusText">Connecting...</span>
+        </div>
+      </div>
+
+      <div id="messages">
+        <div class="typing-indicator" id="typingIndicator">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="input-box">
+        <input
+          id="messageInput"
+          placeholder="Type your message..."
+          autocomplete="off"
+        />
+        <button id="sendBtn">Send 📤</button>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+    <script src="../script/global_chat.js"></script>
+
+  </body>
+</html>

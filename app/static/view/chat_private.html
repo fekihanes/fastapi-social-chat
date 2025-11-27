@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Private Chat - MySocial</title>
+    <link rel="stylesheet" href="../style/chat_private.css" />
+  </head>
+  <body>
+    <!-- Animated Background Circles -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- Top Navbar -->
+    <nav class="navbar">
+      <h1 class="logo">MySocial</h1>
+      <div class="nav-buttons">
+        <button onclick="window.location.href='home.html'">🏠 Home</button>
+        <button onclick="window.location.href='global_chat.html'">
+          🌍 Global Chat
+        </button>
+        <button id="userDetailsBtn">👤 Profile</button>
+        <button id="logoutBtn">🚪 Logout</button>
+      </div>
+    </nav>
+
+    <!-- Horizontal User Carousel -->
+    <div class="user-carousel">
+      <div class="carousel-header">👥 All Users</div>
+      <div class="carousel-container" id="userCarousel">
+        <div class="loading">Loading users...</div>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+      <!-- Sidebar - Vertical Contacts -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <h3>💬 Contacts</h3>
+          <div class="current-user-info">
+            <div class="current-user-avatar" id="currentUserAvatar">U</div>
+            <span id="currentUserName">Loading...</span>
+          </div>
+        </div>
+        <div class="contacts-list" id="contactsList">
+          <div class="loading">Loading contacts...</div>
+        </div>
+      </div>
+
+      <!-- Chat Container -->
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <h2 id="chatWithLabel">💬 Private Chat</h2>
+            <div class="chat-status" id="chatStatus">
+              Select a contact to start chatting
+            </div>
+          </div>
+        </div>
+
+        <div id="messages">
+          <div class="no-chat-selected">
+            <div class="no-chat-selected-icon">💬</div>
+            <h3>Welcome to Private Chat!</h3>
+            <p>Select a contact to start a conversation</p>
+          </div>
+        </div>
+
+        <div class="input-box">
+          <input
+            id="messageInput"
+            placeholder="Type your message..."
+            disabled
+            autocomplete="off"
+          />
+          <button id="sendBtn" disabled>Send 📤</button>
+        </div>
+      </div>
+    </div>
+    <script src="../script/chat_private.js"></script>
+  </body>
+</html>

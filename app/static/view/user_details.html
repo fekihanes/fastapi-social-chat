@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile - MySocial</title>
+    <link rel="stylesheet" href="../style/user_details.css" />
+  </head>
+  <body>
+    <!-- Animated Background Circles -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <h1 class="logo">MySocial</h1>
+      <div class="nav-buttons">
+        <button onclick="window.location.href='home.html'">🏠 Home</button>
+        <button onclick="window.location.href='global_chat.html'">
+          🌍 Global Chat
+        </button>
+        <button onclick="window.location.href='chat_private.html'">
+          💬 Private Chat
+        </button>
+        <button id="logoutBtn">🚪 Logout</button>
+      </div>
+    </nav>
+
+    <!-- Container -->
+    <div class="container">
+      <!-- Profile Card -->
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="profile-avatar" id="profileAvatar">U</div>
+          <div class="profile-info">
+            <div class="profile-name" id="userName">Loading...</div>
+            <div class="profile-email" id="userEmail">Loading...</div>
+            <div class="profile-stats">
+              <div class="stat-item">
+                <div class="stat-value" id="postsCount">0</div>
+                <div class="stat-label">Posts</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="userId">-</div>
+                <div class="stat-label">User ID</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-actions" id="profileActions">
+          <!-- Buttons will be added dynamically -->
+        </div>
+      </div>
+
+      <!-- Posts Section -->
+      <div class="posts-section">
+        <div class="section-title">📝 User Posts</div>
+        <div class="posts-list" id="postsList">
+          <div class="loading">Loading posts...</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../script/user_details.js"></script>
+  </body>
+</html>

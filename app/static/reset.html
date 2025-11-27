@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Circles */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite;
+            pointer-events: none;
+        }
+
+        .circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 20%;
+            animation-delay: 0s;
+            animation-duration: 15s;
+        }
+
+        .circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 70%;
+            left: 70%;
+            animation-delay: 2s;
+            animation-duration: 18s;
+        }
+
+        .circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 30%;
+            left: 80%;
+            animation-delay: 4s;
+            animation-duration: 20s;
+        }
+
+        .circle:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 60%;
+            left: 10%;
+            animation-delay: 1s;
+            animation-duration: 16s;
+        }
+
+        .circle:nth-child(5) {
+            width: 90px;
+            height: 90px;
+            top: 80%;
+            left: 50%;
+            animation-delay: 3s;
+            animation-duration: 19s;
+        }
+
+        .circle:nth-child(6) {
+            width: 70px;
+            height: 70px;
+            top: 20%;
+            left: 50%;
+            animation-delay: 5s;
+            animation-duration: 17s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(30px, -30px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-20px, 20px) scale(0.9);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translate(20px, 30px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 45px 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        input:hover {
+            border-color: #b0b0b0;
+        }
+
+        input.valid {
+            border-color: #10b981;
+        }
+
+        input.invalid {
+            border-color: #ef4444;
+        }
+
+        /* Eye icon for password visibility toggle */
+        .eye-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+            font-size: 18px;
+            user-select: none;
+        }
+
+        .eye-icon:hover {
+            color: #667eea;
+        }
+
+        /* Password strength indicator */
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .password-strength.visible {
+            opacity: 1;
+        }
+
+        .strength-bar {
+            height: 100%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-bar.weak {
+            width: 33%;
+            background: #ef4444;
+        }
+
+        .strength-bar.medium {
+            width: 66%;
+            background: #f59e0b;
+        }
+
+        .strength-bar.strong {
+            width: 100%;
+            background: #10b981;
+        }
+
+        .strength-text {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #666;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .strength-text.visible {
+            opacity: 1;
+        }
+
+        .requirements {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .requirements h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px 0;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .requirement.met {
+            color: #10b981;
+        }
+
+        .requirement .check {
+            font-size: 16px;
+        }
+
+        button[type="submit"] {
+            margin-top: 10px;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button[type="submit"]:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button[type="submit"]:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        button[type="submit"]:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        button[type="submit"].loading .spinner {
+            display: block;
+        }
+
+        button[type="submit"].loading .btn-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Shake animation for errors */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .error {
+            animation: shake 0.3s ease;
+        }
+
+        .success-message {
+            background: #10b981;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Circles -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <div class="container">
+        <div class="form-box">
+            <form id="resetForm" class="form">
+                <h2>🔑 Reset Password</h2>
+                <p class="subtitle">Create a strong new password for your account.</p>
+
+                <div class="requirements">
+                    <h4>Password Requirements:</h4>
+                    <div class="requirement" id="req-length">
+                        <span class="check">○</span>
+                        <span>At least 8 characters</span>
+                    </div>
+                    <div class="requirement" id="req-uppercase">
+                        <span class="check">○</span>
+                        <span>One uppercase letter</span>
+                    </div>
+                    <div class="requirement" id="req-lowercase">
+                        <span class="check">○</span>
+                        <span>One lowercase letter</span>
+                    </div>
+                    <div class="requirement" id="req-number">
+                        <span class="check">○</span>
+                        <span>One number</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="New Password" required>
+                        <span class="eye-icon" id="togglePassword">👁️</span>
+                    </div>
+                    <div class="password-strength" id="strengthBar">
+                        <div class="strength-bar"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText"></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <input type="password" id="confirm" placeholder="Confirm Password" required>
+                        <span class="eye-icon" id="toggleConfirm">👁️</span>
+                    </div>
+                </div>
+
+                <button id="resetBtn" type="submit">
+                    <span class="btn-text">Reset Password</span>
+                    <div class="spinner"></div>
+                </button>
+
+                <div class="success-message" id="successMessage">
+                    ✓ Password reset successful! Redirecting to login...
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const token = new URLSearchParams(window.location.search).get("token");
+
+        // Helper function to show loading state
+        function setLoading(button, isLoading) {
+            if (isLoading) {
+                button.classList.add('loading');
+                button.disabled = true;
+            } else {
+                button.classList.remove('loading');
+                button.disabled = false;
+            }
+        }
+
+        // Password visibility toggle
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            this.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+
+        document.getElementById('toggleConfirm').addEventListener('click', function() {
+            const confirmInput = document.getElementById('confirm');
+            const type = confirmInput.type === 'password' ? 'text' : 'password';
+            confirmInput.type = type;
+            this.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            const requirements = {
+                length: password.length >= 8,
+                uppercase: /[A-Z]/.test(password),
+                lowercase: /[a-z]/.test(password),
+                number: /[0-9]/.test(password)
+            };
+
+            // Update requirement indicators
+            document.getElementById('req-length').classList.toggle('met', requirements.length);
+            document.getElementById('req-length').querySelector('.check').textContent = requirements.length ? '✓' : '○';
+            
+            document.getElementById('req-uppercase').classList.toggle('met', requirements.uppercase);
+            document.getElementById('req-uppercase').querySelector('.check').textContent = requirements.uppercase ? '✓' : '○';
+            
+            document.getElementById('req-lowercase').classList.toggle('met', requirements.lowercase);
+            document.getElementById('req-lowercase').querySelector('.check').textContent = requirements.lowercase ? '✓' : '○';
+            
+            document.getElementById('req-number').classList.toggle('met', requirements.number);
+            document.getElementById('req-number').querySelector('.check').textContent = requirements.number ? '✓' : '○';
+
+            // Calculate strength
+            if (requirements.length) strength++;
+            if (requirements.uppercase) strength++;
+            if (requirements.lowercase) strength++;
+            if (requirements.number) strength++;
+
+            return strength;
+        }
+
+        // Update password strength indicator
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            const bar = strengthBar.querySelector('.strength-bar');
+
+            if (password.length === 0) {
+                strengthBar.classList.remove('visible');
+                strengthText.classList.remove('visible');
+                return;
+            }
+
+            strengthBar.classList.add('visible');
+            strengthText.classList.add('visible');
+
+            const strength = checkPasswordStrength(password);
+
+            bar.className = 'strength-bar';
+            if (strength <= 2) {
+                bar.classList.add('weak');
+                strengthText.textContent = 'Weak password';
+                strengthText.style.color = '#ef4444';
+            } else if (strength === 3) {
+                bar.classList.add('medium');
+                strengthText.textContent = 'Medium password';
+                strengthText.style.color = '#f59e0b';
+            } else {
+                bar.classList.add('strong');
+                strengthText.textContent = 'Strong password';
+                strengthText.style.color = '#10b981';
+            }
+        });
+
+        // Validate password match
+        document.getElementById('confirm').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirm = this.value;
+
+            if (confirm.length === 0) {
+                this.classList.remove('valid', 'invalid');
+                return;
+            }
+
+            if (password === confirm) {
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+            } else {
+                this.classList.add('invalid');
+                this.classList.remove('valid');
+            }
+        });
+
+        // Form submission
+        document.getElementById("resetForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const resetBtn = document.getElementById('resetBtn');
+            const passwordInput = document.getElementById("password");
+            const confirmInput = document.getElementById("confirm");
+            const password = passwordInput.value;
+            const confirm = confirmInput.value;
+
+            if (!password) {
+                alert('Please enter a new password');
+                passwordInput.classList.add('error');
+                setTimeout(() => passwordInput.classList.remove('error'), 300);
+                return;
+            }
+
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                confirmInput.classList.add('error');
+                setTimeout(() => confirmInput.classList.remove('error'), 300);
+                return;
+            }
+
+            // Check password strength
+            const strength = checkPasswordStrength(password);
+            if (strength < 4) {
+                alert('Please meet all password requirements');
+                passwordInput.classList.add('error');
+                setTimeout(() => passwordInput.classList.remove('error'), 300);
+                return;
+            }
+
+            const payload = { token, new_password: password };
+            setLoading(resetBtn, true);
+
+            try {
+                const res = await fetch("http://127.0.0.1:5000/auth/reset-password", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+                
+                if (res.ok) {
+                    document.getElementById('successMessage').classList.add('show');
+                    setTimeout(() => {
+                        window.location.href = 'view/index.html';
+                    }, 2000);
+                } else {
+                    alert(data.detail || data.error || 'Failed to reset password');
+                    setLoading(resetBtn, false);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Network error while resetting password');
+                setLoading(resetBtn, false);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Post - MySocial</title>
+    <link rel="stylesheet" href="../style/edit_post.css" />
+  </head>
+  <body>
+    <!-- Animated Background Circles -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <h1 class="logo">MySocial</h1>
+      <div class="nav-buttons">
+        <button onclick="window.location.href='home.html'">🏠 Home</button>
+        <button id="backBtn">← Back</button>
+      </div>
+    </nav>
+
+    <!-- Container -->
+    <div class="container">
+      <div class="edit-card">
+        <div class="edit-header">
+          <h2>✏️ Edit Post</h2>
+          <p>Update your post content and image</p>
+        </div>
+
+        <div id="loadingState" class="loading">Loading post...</div>
+
+        <form id="editPostForm" style="display: none">
+          <div class="form-group">
+            <label for="contentInput">Post Content</label>
+            <textarea
+              id="contentInput"
+              placeholder="What's on your mind?"
+              required
+            ></textarea>
+          </div>
+
+          <div class="image-section">
+            <label>Post Image</label>
+            <img
+              id="imagePreview"
+              class="current-image"
+              style="display: none"
+            />
+
+            <div class="file-input-wrapper">
+              <label for="imageInput" class="file-label" id="fileLabel">
+                <span>📷</span>
+                <span class="file-info" id="fileInfo"
+                  >Change image (optional)</span
+                >
+              </label>
+              <input type="file" id="imageInput" accept="image/*" />
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button type="submit" class="btn-save" id="saveBtn">
+              <span class="btn-text">💾 Save Changes</span>
+              <div class="spinner"></div>
+            </button>
+            <button type="button" class="btn-cancel" id="cancelBtn">
+              ❌ Cancel
+            </button>
+          </div>
+
+          <div class="error" id="errorMsg"></div>
+        </form>
+      </div>
+    </div>
+
+    <script src="../script/edit_post.js"></script>
+  </body>
+</html>

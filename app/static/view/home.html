@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - MySocial</title>
+    <link rel="stylesheet" href="../style/home.css" />
+  </head>
+  <body>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <nav class="navbar">
+      <h1 class="logo">MySocial</h1>
+      <div class="nav-buttons">
+        <button id="globalChatBtn">🌍 Global Chat</button>
+        <button id="privateChatBtn">💬Private Chat</button>
+        <button id="userDetailsBtn">👤 Profile</button>
+        <button id="logoutBtn">🚪 Logout</button>
+      </div>
+    </nav>
+
+    <div class="main-container">
+      <div class="create-post">
+        <h3>Create a Post</h3>
+        <form id="createPostForm">
+          <textarea
+            id="postContent"
+            placeholder="What's on your mind?"
+            required
+          ></textarea>
+          <div class="file-input-wrapper">
+            <label for="postImage" class="file-label" id="fileLabel">
+                        <span>📷</span>
+              <span class="file-info" id="fileInfo"
+                >Choose an image (optional)</span
+              >
+            </label>
+            <input type="file" id="postImage" accept="image/*" />
+          </div>
+          <button type="submit" class="post-btn">Post</button>
+        </form>
+      </div>
+
+      <div class="posts-container" id="postsContainer">
+        <!-- <div class="loading">Loading posts...</div> -->
+      </div>
+    </div>
+    <script src="../script/home.js"></script>
+  </body>
+</html>
